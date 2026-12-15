@@ -16,6 +16,7 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#6D28D9" />
+    <!-- PASTE GOOGLE ANALYTICS CODE HERE -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -363,6 +364,38 @@
         max-width: 740px;
         margin: 0 auto;
         text-align: center;
+      }
+
+      .visitor-tracker-box {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 4px 10px;
+        max-width: 100%;
+        margin: 0 auto 16px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        color: #ffffff;
+        font-size: 0.92rem;
+        font-weight: 600;
+        line-height: 1.4;
+        text-align: center;
+        box-shadow: 0 8px 20px -10px rgba(20, 17, 36, 0.25);
+      }
+
+      .visitor-tracker-box strong {
+        font-family: var(--font-mono);
+        font-weight: 700;
+        color: #fef08a;
+      }
+
+      .visitor-divider {
+        opacity: 0.65;
       }
 
       .hero-kicker {
@@ -1814,6 +1847,15 @@
     <main>
       <section id="home" class="hero-section">
         <div class="container hero-content">
+          <div class="visitor-tracker-box" id="visitor-tracker-box" aria-live="polite">
+            <span class="visitor-today-text">
+              👀 People who have used this tool today: <strong id="visitor-today-count" class="tabular-nums">1</strong>
+            </span>
+            <span class="visitor-divider" aria-hidden="true">·</span>
+            <span class="visitor-total-text">
+              Total visits: <strong id="visitor-total-count" class="tabular-nums">1</strong>
+            </span>
+          </div>
           <p class="hero-kicker">AgeWise · Free Age Calculator</p>
           <h1 class="hero-title">How Old Are You, Down to the Exact Second?</h1>
           <p class="hero-subtitle">
@@ -3639,7 +3681,54 @@
           window.setTimeout(syncCountdownReminderPanel, 0);
         });
 
-        // Initialize Saved Birthdays & check if today is a saved birthday
+        // Visitor tracking (localStorage only: today's visits + total visits)
+        function trackVisitorStats() {
+          var VISITOR_KEY = 'agewise_visitor_stats_v1';
+          var todayEl = document.getElementById('visitor-today-count');
+          var totalEl = document.getElementById('visitor-total-count');
+          var todayKey = toDateInputValue(new Date());
+          var todayCount = 1;
+          var totalCount = 1;
+
+          try {
+            var raw = window.localStorage.getItem(VISITOR_KEY);
+            if (raw) {
+              var saved = JSON.parse(raw);
+              if (saved && typeof saved === 'object') {
+                var prevTotal = parseInt(saved.totalCount, 10);
+                if (!isNaN(prevTotal) && prevTotal >= 0) {
+                  totalCount = prevTotal + 1;
+                }
+                if (saved.todayDate === todayKey) {
+                  var prevToday = parseInt(saved.todayCount, 10);
+                  if (!isNaN(prevToday) && prevToday >= 0) {
+                    todayCount = prevToday + 1;
+                  }
+                }
+              }
+            }
+            window.localStorage.setItem(
+              VISITOR_KEY,
+              JSON.stringify({
+                todayDate: todayKey,
+                todayCount: todayCount,
+                totalCount: totalCount
+              })
+            );
+          } catch (e) {
+            // Storage unavailable; keep default count 1
+          }
+
+          if (todayEl) {
+            todayEl.textContent = todayCount.toLocaleString();
+          }
+          if (totalEl) {
+            totalEl.textContent = totalCount.toLocaleString();
+          }
+        }
+
+        // Initialize Visitor Tracking, Saved Birthdays & check if today is a saved birthday
+        trackVisitorStats();
         renderSavedBirthdays();
         syncCountdownReminderPanel();
         checkBirthdaysToday();

@@ -366,36 +366,31 @@
         text-align: center;
       }
 
+      .visitor-top-strip {
+        display: block;
+        visibility: visible;
+        background-color: #f8f7fc;
+        padding: 12px 0;
+        text-align: center;
+        position: relative;
+        z-index: 20;
+      }
+
       .visitor-tracker-box {
-        display: inline-flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: center;
-        gap: 4px 10px;
+        display: inline-block;
+        visibility: visible;
+        opacity: 1;
         max-width: 100%;
-        margin: 0 auto 16px;
-        padding: 10px 16px;
-        border-radius: 14px;
-        background: rgba(255, 255, 255, 0.16);
-        border: 1px solid rgba(255, 255, 255, 0.28);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
+        background-color: #6d28d9;
         color: #ffffff;
-        font-size: 0.92rem;
-        font-weight: 600;
+        padding: 12px;
+        border-radius: 12px;
+        font-family: var(--font-display);
+        font-size: 0.98rem;
+        font-weight: 700;
         line-height: 1.4;
         text-align: center;
-        box-shadow: 0 8px 20px -10px rgba(20, 17, 36, 0.25);
-      }
-
-      .visitor-tracker-box strong {
-        font-family: var(--font-mono);
-        font-weight: 700;
-        color: #fef08a;
-      }
-
-      .visitor-divider {
-        opacity: 0.65;
+        box-shadow: 0 6px 16px -6px rgba(91, 33, 182, 0.35);
       }
 
       .hero-kicker {
@@ -1845,17 +1840,16 @@
     </header>
 
     <main>
+      <div class="visitor-top-strip">
+        <div class="container">
+          <div class="visitor-tracker-box" id="visitor-tracker-box">
+            👀 <span id="visitor-count" class="tabular-nums">1,248</span>+ people have checked their age here
+          </div>
+        </div>
+      </div>
+
       <section id="home" class="hero-section">
         <div class="container hero-content">
-          <div class="visitor-tracker-box" id="visitor-tracker-box" aria-live="polite">
-            <span class="visitor-today-text">
-              👀 People who have used this tool today: <strong id="visitor-today-count" class="tabular-nums">1</strong>
-            </span>
-            <span class="visitor-divider" aria-hidden="true">·</span>
-            <span class="visitor-total-text">
-              Total visits: <strong id="visitor-total-count" class="tabular-nums">1</strong>
-            </span>
-          </div>
           <p class="hero-kicker">AgeWise · Free Age Calculator</p>
           <h1 class="hero-title">How Old Are You, Down to the Exact Second?</h1>
           <p class="hero-subtitle">
@@ -3681,54 +3675,30 @@
           window.setTimeout(syncCountdownReminderPanel, 0);
         });
 
-        // Visitor tracking (localStorage only: today's visits + total visits)
-        function trackVisitorStats() {
-          var VISITOR_KEY = 'agewise_visitor_stats_v1';
-          var todayEl = document.getElementById('visitor-today-count');
-          var totalEl = document.getElementById('visitor-total-count');
-          var todayKey = toDateInputValue(new Date());
-          var todayCount = 1;
-          var totalCount = 1;
+        // Simple localStorage visitor counter starting at 1248 (+1 each visit)
+        function updateVisitorCounter() {
+          var countEl = document.getElementById('visitor-count');
+          var count = 1248;
 
           try {
-            var raw = window.localStorage.getItem(VISITOR_KEY);
-            if (raw) {
-              var saved = JSON.parse(raw);
-              if (saved && typeof saved === 'object') {
-                var prevTotal = parseInt(saved.totalCount, 10);
-                if (!isNaN(prevTotal) && prevTotal >= 0) {
-                  totalCount = prevTotal + 1;
-                }
-                if (saved.todayDate === todayKey) {
-                  var prevToday = parseInt(saved.todayCount, 10);
-                  if (!isNaN(prevToday) && prevToday >= 0) {
-                    todayCount = prevToday + 1;
-                  }
-                }
-              }
+            var saved = parseInt(window.localStorage.getItem('agewise_visits_count'), 10);
+            if (!isNaN(saved) && saved >= 1248) {
+              count = saved + 1;
+            } else {
+              count = 1248;
             }
-            window.localStorage.setItem(
-              VISITOR_KEY,
-              JSON.stringify({
-                todayDate: todayKey,
-                todayCount: todayCount,
-                totalCount: totalCount
-              })
-            );
+            window.localStorage.setItem('agewise_visits_count', String(count));
           } catch (e) {
-            // Storage unavailable; keep default count 1
+            count = 1248;
           }
 
-          if (todayEl) {
-            todayEl.textContent = todayCount.toLocaleString();
-          }
-          if (totalEl) {
-            totalEl.textContent = totalCount.toLocaleString();
+          if (countEl) {
+            countEl.textContent = count.toLocaleString();
           }
         }
 
-        // Initialize Visitor Tracking, Saved Birthdays & check if today is a saved birthday
-        trackVisitorStats();
+        // Initialize Visitor Counter, Saved Birthdays & check if today is a saved birthday
+        updateVisitorCounter();
         renderSavedBirthdays();
         syncCountdownReminderPanel();
         checkBirthdaysToday();

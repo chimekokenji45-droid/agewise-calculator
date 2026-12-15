@@ -1651,47 +1651,98 @@
         box-shadow: 0 8px 20px rgba(20, 17, 36, 0.2);
       }
 
+      .cd-song-bar {
+        margin-top: 22px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border-hairline);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+        position: relative;
+        z-index: 5;
+        visibility: visible;
+        opacity: 1;
+      }
+
+      @media (min-width: 640px) {
+        .cd-song-bar {
+          flex-direction: row;
+          flex-wrap: wrap;
+          align-items: center;
+        }
+      }
+
       .btn-song-test {
-        min-height: 46px;
-        padding: 10px 16px;
-        border-radius: 14px;
-        background: #fff7ed;
-        border: 2px solid rgba(234, 88, 12, 0.28);
-        color: #c2410c;
+        width: 100%;
+        max-width: 100%;
+        min-height: 56px;
+        padding: 14px 22px;
+        border-radius: var(--radius-btn);
+        border: none;
+        background: linear-gradient(135deg, #f97316 0%, #ec4899 52%, #7c3aed 100%);
+        color: #ffffff;
         font-family: var(--font-display);
-        font-size: 0.94rem;
-        font-weight: 700;
+        font-size: 1.06rem;
+        font-weight: 800;
         line-height: 1.25;
         text-align: center;
         white-space: normal;
-        max-width: 100%;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 6px;
+        gap: 8px;
         cursor: pointer;
-        transition: background-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+        position: relative;
+        z-index: 5;
+        box-shadow: 0 12px 24px -8px rgba(236, 72, 153, 0.45);
+        transition: transform 150ms var(--ease-out), filter 150ms var(--ease-out);
+      }
+
+      @media (min-width: 640px) {
+        .btn-song-test {
+          width: auto;
+          padding: 14px 28px;
+          font-size: 1.1rem;
+        }
       }
 
       .btn-song-test:hover {
-        background: #ffedd5;
+        filter: brightness(1.06);
         transform: translateY(-1px);
       }
 
+      .btn-song-test:active {
+        transform: scale(0.985);
+      }
+
       .btn-song-stop-inline {
-        min-height: 46px;
-        padding: 10px 16px;
-        border-radius: 14px;
+        width: 100%;
+        max-width: 100%;
+        min-height: 52px;
+        padding: 12px 20px;
+        border-radius: var(--radius-btn);
         background: #fef2f2;
-        border: 1px solid #fecaca;
+        border: 2px solid #fca5a5;
         color: #b91c1c;
         font-family: var(--font-display);
-        font-size: 0.94rem;
-        font-weight: 700;
+        font-size: 1rem;
+        font-weight: 800;
+        line-height: 1.25;
+        white-space: normal;
         display: none;
         align-items: center;
         justify-content: center;
+        gap: 8px;
         cursor: pointer;
+        position: relative;
+        z-index: 5;
+      }
+
+      @media (min-width: 640px) {
+        .btn-song-stop-inline {
+          width: auto;
+        }
       }
 
       .btn-song-stop-inline.visible {
@@ -2052,12 +2103,6 @@
                   >
                     Add to Google Calendar
                   </a>
-                  <button type="button" id="cd-test-song-btn" class="btn-song-test">
-                    <span>🔊 Play Song</span>
-                  </button>
-                  <button type="button" id="cd-stop-song-btn" class="btn-song-stop-inline">
-                    Stop Song
-                  </button>
                 </div>
               </div>
 
@@ -2081,6 +2126,15 @@
                   </button>
                 </div>
               </div>
+            </div>
+
+            <div id="cd-song-bar" class="cd-song-bar">
+              <button type="button" id="cd-test-song-btn" class="btn-song-test">
+                ▶ Play Happy Birthday Song 🎂
+              </button>
+              <button type="button" id="cd-stop-song-btn" class="btn-song-stop-inline">
+                ⏹ Stop Song
+              </button>
             </div>
           </div>
 
@@ -2274,10 +2328,10 @@
         <p id="bday-popup-sub" class="bday-popup-sub"></p>
         <div class="bday-popup-actions">
           <button type="button" id="popup-play-song-btn" class="bday-song-play-btn">
-            ▶ Play Happy Birthday Song
+            ▶ Play Happy Birthday Song 🎂
           </button>
           <button type="button" id="popup-stop-song-btn" class="bday-song-stop-btn">
-            Stop Song
+            ⏹ Stop Song
           </button>
         </div>
         <button type="button" id="bday-popup-close" class="bday-popup-close">
@@ -3175,9 +3229,11 @@
         var cdStopSongBtn = document.getElementById('cd-stop-song-btn');
 
         var audioCtx = null;
+        var masterSongGain = null;
         var activeSongNodes = [];
         var songEndTimerId = null;
         var isSongPlaying = false;
+        var songPlaybackToken = 0;
 
         // Traditional Happy Birthday melody in C major (frequencies in Hz, duration in beats)
         var HAPPY_BIRTHDAY_NOTES = [
@@ -3191,20 +3247,29 @@
           if (isSongPlaying) {
             popupPlaySongBtn.textContent = '♪ Playing Happy Birthday Song...';
             popupStopSongBtn.classList.add('visible');
-            cdTestSongBtn.textContent = '🔊 Playing...';
+            cdTestSongBtn.textContent = '♪ Playing Happy Birthday Song...';
             cdStopSongBtn.classList.add('visible');
           } else {
-            popupPlaySongBtn.textContent = '▶ Play Happy Birthday Song';
+            popupPlaySongBtn.textContent = '▶ Play Happy Birthday Song 🎂';
             popupStopSongBtn.classList.remove('visible');
-            cdTestSongBtn.textContent = '🔊 Play Song';
+            cdTestSongBtn.textContent = '▶ Play Happy Birthday Song 🎂';
             cdStopSongBtn.classList.remove('visible');
           }
         }
 
         function stopBirthdaySong() {
+          songPlaybackToken += 1;
           if (songEndTimerId !== null) {
             window.clearTimeout(songEndTimerId);
             songEndTimerId = null;
+          }
+          if (masterSongGain) {
+            try {
+              masterSongGain.disconnect();
+            } catch (e) {
+              // Ignore disconnect error
+            }
+            masterSongGain = null;
           }
           activeSongNodes.forEach(function (node) {
             try {
@@ -3226,27 +3291,16 @@
           }
         }
 
-        function playBirthdaySong() {
-          stopBirthdaySong();
+        function scheduleBirthdayMelody(token) {
+          if (!audioCtx || token !== songPlaybackToken) return;
 
-          var AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContextClass) {
-            return;
-          }
-
-          if (!audioCtx) {
-            audioCtx = new AudioContextClass();
-          }
-          if (audioCtx.state === 'suspended') {
-            audioCtx.resume();
-          }
-
-          isSongPlaying = true;
-          updateSongControlsUI();
-          startConfetti();
+          var master = audioCtx.createGain();
+          master.gain.setValueAtTime(1.0, audioCtx.currentTime);
+          master.connect(audioCtx.destination);
+          masterSongGain = master;
 
           var beatSeconds = 0.44;
-          var cursor = audioCtx.currentTime + 0.06;
+          var cursor = audioCtx.currentTime + 0.05;
 
           HAPPY_BIRTHDAY_NOTES.forEach(function (pair) {
             var freq = pair[0];
@@ -3268,13 +3322,13 @@
             harmGain.gain.setValueAtTime(0.18, cursor);
 
             gainNode.gain.setValueAtTime(0.0001, cursor);
-            gainNode.gain.linearRampToValueAtTime(0.28, cursor + 0.025);
+            gainNode.gain.linearRampToValueAtTime(0.3, cursor + 0.025);
             gainNode.gain.exponentialRampToValueAtTime(0.0001, noteEnd);
 
             oscMain.connect(gainNode);
             oscHarm.connect(harmGain);
             harmGain.connect(gainNode);
-            gainNode.connect(audioCtx.destination);
+            gainNode.connect(master);
 
             oscMain.start(cursor);
             oscHarm.start(cursor);
@@ -3289,8 +3343,41 @@
 
           var totalMs = Math.ceil((cursor - audioCtx.currentTime) * 1000) + 150;
           songEndTimerId = window.setTimeout(function () {
-            stopBirthdaySong();
+            if (token === songPlaybackToken) {
+              stopBirthdaySong();
+            }
           }, totalMs);
+        }
+
+        function playBirthdaySong() {
+          stopBirthdaySong();
+          var myToken = songPlaybackToken;
+
+          var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) {
+            return;
+          }
+
+          if (!audioCtx) {
+            audioCtx = new AudioContextClass();
+          }
+
+          isSongPlaying = true;
+          updateSongControlsUI();
+          startConfetti();
+
+          if (audioCtx.state === 'suspended' && typeof audioCtx.resume === 'function') {
+            audioCtx.resume().then(
+              function () {
+                scheduleBirthdayMelody(myToken);
+              },
+              function () {
+                scheduleBirthdayMelody(myToken);
+              }
+            );
+          } else {
+            scheduleBirthdayMelody(myToken);
+          }
         }
 
         function startConfetti() {

@@ -1,0 +1,2123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Free Age Calculator - How Old Am I? | AgeWise</title>
+    <meta
+      name="description"
+      content="Calculate your exact age in years, months, days, hours, and minutes with AgeWise. Discover the day you were born, leap years lived, and a live birthday countdown — free, instant, and mobile-friendly."
+    />
+    <meta property="og:title" content="Free Age Calculator - How Old Am I? | AgeWise" />
+    <meta
+      property="og:description"
+      content="Calculate your exact age in years, months, days, hours, and minutes with AgeWise. Discover the day you were born, leap years lived, and a live birthday countdown."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#6D28D9" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg-canvas: #f8f7fc;
+        --bg-surface: #ffffff;
+        --bg-subtle: #f3effb;
+        --text-primary: #141124;
+        --text-secondary: #4e4967;
+        --text-muted: #6c6685;
+        --border-hairline: rgba(20, 17, 36, 0.08);
+        --purple-deep: #5b21b6;
+        --purple-main: #7c3aed;
+        --orange-main: #ea580c;
+        --orange-bright: #f97316;
+        --gradient-brand: linear-gradient(135deg, #5b21b6 0%, #8b5cf6 48%, #f97316 100%);
+        --gradient-cta: linear-gradient(135deg, #6d28d9 0%, #9333ea 50%, #ea580c 100%);
+        --gradient-whatsapp: linear-gradient(135deg, #15803d 0%, #16a34a 100%);
+        --shadow-card: 0 12px 32px -12px rgba(91, 33, 182, 0.14), 0 2px 6px rgba(20, 17, 36, 0.04);
+        --shadow-btn: 0 12px 24px -8px rgba(109, 40, 217, 0.4);
+        --radius-card: 24px;
+        --radius-inner: 16px;
+        --radius-btn: 18px;
+        --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+        --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--text-primary);
+        background-color: var(--bg-canvas);
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: var(--font-display);
+        margin: 0;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input {
+        font-family: inherit;
+      }
+
+      :focus-visible {
+        outline: 3px solid #f97316;
+        outline-offset: 2px;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1140px;
+        margin: 0 auto;
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      @media (min-width: 640px) {
+        .container {
+          padding-left: 24px;
+          padding-right: 24px;
+        }
+      }
+
+      /* Top Header (3-Zone Contract, Compact Mobile Sticky Cap) */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        min-height: 60px;
+      }
+
+      @media (min-width: 768px) {
+        .header-inner {
+          gap: 32px;
+          min-height: 68px;
+        }
+      }
+
+      .brand-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: var(--text-primary);
+        white-space: nowrap;
+        flex-shrink: 0;
+        min-height: 44px;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 11px;
+        background: var(--gradient-cta);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        flex-shrink: 0;
+      }
+
+      .desktop-nav {
+        display: none;
+        align-items: center;
+        gap: 28px;
+      }
+
+      @media (min-width: 860px) {
+        .desktop-nav {
+          display: flex;
+        }
+      }
+
+      .nav-link {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 8px 2px;
+        position: relative;
+        transition: color 160ms var(--ease-out);
+      }
+
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 4px;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--gradient-cta);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 180ms var(--ease-out);
+      }
+
+      .nav-link:hover,
+      .nav-link:focus-visible {
+        color: var(--purple-deep);
+      }
+
+      .nav-link:hover::after {
+        transform: scaleX(1);
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .header-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 10px 18px;
+        border-radius: 14px;
+        background: var(--gradient-cta);
+        color: #ffffff;
+        font-size: 0.9rem;
+        font-weight: 700;
+        white-space: nowrap;
+        flex-shrink: 0;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 6px 16px -6px rgba(109, 40, 217, 0.45);
+        transition: transform 150ms var(--ease-out), filter 150ms var(--ease-out);
+      }
+
+      .header-cta:hover {
+        filter: brightness(1.06);
+        transform: translateY(-1px);
+      }
+
+      .header-cta:active {
+        transform: scale(0.98);
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        border: 1px solid var(--border-hairline);
+        background: #ffffff;
+        color: var(--text-primary);
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      @media (min-width: 860px) {
+        .mobile-menu-btn {
+          display: none;
+        }
+      }
+
+      .mobile-nav-drawer {
+        display: none;
+        border-top: 1px solid var(--border-hairline);
+        background: #ffffff;
+        padding: 12px 16px 16px;
+      }
+
+      .mobile-nav-drawer.open {
+        display: block;
+      }
+
+      @media (min-width: 860px) {
+        .mobile-nav-drawer.open {
+          display: none;
+        }
+      }
+
+      .mobile-nav-list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .mobile-nav-link {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 1rem;
+        color: var(--text-primary);
+      }
+
+      .mobile-nav-link:hover,
+      .mobile-nav-link:active {
+        background: var(--bg-subtle);
+        color: var(--purple-deep);
+      }
+
+      /* Hero Banner */
+      .hero-section {
+        background: var(--gradient-brand);
+        color: #ffffff;
+        padding: 40px 0 88px;
+        position: relative;
+      }
+
+      @media (min-width: 768px) {
+        .hero-section {
+          padding: 56px 0 104px;
+        }
+      }
+
+      .hero-content {
+        max-width: 740px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .hero-kicker {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.9);
+        letter-spacing: 0.01em;
+        margin-bottom: 12px;
+      }
+
+      .hero-title {
+        font-size: clamp(2.1rem, 5vw, 3.4rem);
+        font-weight: 800;
+        text-wrap: balance;
+        margin-bottom: 14px;
+      }
+
+      .hero-subtitle {
+        font-size: clamp(1rem, 2.2vw, 1.18rem);
+        color: rgba(255, 255, 255, 0.92);
+        max-width: 58ch;
+        margin: 0 auto;
+        line-height: 1.6;
+      }
+
+      /* Main Calculator Card */
+      .calculator-shell {
+        margin-top: -58px;
+        position: relative;
+        z-index: 10;
+      }
+
+      .surface-card {
+        background: var(--bg-surface);
+        border-radius: var(--radius-card);
+        border: 1px solid var(--border-hairline);
+        box-shadow: var(--shadow-card);
+        padding: 24px 20px;
+      }
+
+      @media (min-width: 640px) {
+        .surface-card {
+          padding: 36px;
+        }
+      }
+
+      .calc-form-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        align-items: end;
+      }
+
+      @media (min-width: 768px) {
+        .calc-form-grid {
+          grid-template-columns: 1.2fr 0.8fr;
+          gap: 20px;
+        }
+      }
+
+      .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .field-label {
+        font-family: var(--font-display);
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .date-input {
+        width: 100%;
+        min-height: 58px;
+        padding: 12px 18px;
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        background-color: var(--bg-subtle);
+        border: 2px solid rgba(109, 40, 217, 0.16);
+        border-radius: var(--radius-inner);
+        transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+        appearance: none;
+        -webkit-appearance: none;
+      }
+
+      .date-input:focus {
+        outline: none;
+        border-color: var(--purple-main);
+        background-color: #ffffff;
+      }
+
+      .btn-primary-big {
+        width: 100%;
+        min-height: 58px;
+        padding: 14px 28px;
+        border: none;
+        border-radius: var(--radius-btn);
+        background: var(--gradient-cta);
+        color: #ffffff;
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        box-shadow: var(--shadow-btn);
+        white-space: nowrap;
+        transition: transform 160ms var(--ease-out), filter 160ms var(--ease-out);
+      }
+
+      .btn-primary-big:hover {
+        filter: brightness(1.06);
+        transform: translateY(-2px);
+      }
+
+      .btn-primary-big:active {
+        transform: scale(0.985);
+      }
+
+      .quick-picks {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 14px;
+        margin-top: 14px;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+      }
+
+      .quick-pick-btn {
+        background: transparent;
+        border: none;
+        padding: 8px 4px;
+        min-height: 44px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--purple-deep);
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        text-decoration-color: rgba(109, 40, 217, 0.35);
+      }
+
+      .quick-pick-btn:hover {
+        color: var(--orange-main);
+        text-decoration-color: var(--orange-main);
+      }
+
+      .inline-error {
+        margin-top: 14px;
+        padding: 12px 16px;
+        border-radius: 12px;
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #991b1b;
+        font-weight: 600;
+        font-size: 0.95rem;
+        display: none;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .inline-error.visible {
+        display: flex;
+      }
+
+      /* Results Section */
+      .results-wrapper {
+        margin-top: 28px;
+        display: none;
+        opacity: 0;
+        transform: translateY(12px);
+        transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out);
+      }
+
+      .results-wrapper.visible {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .results-header-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px 16px;
+        margin-bottom: 18px;
+      }
+
+      .results-title {
+        font-size: clamp(1.35rem, 3vw, 1.75rem);
+        font-weight: 800;
+        color: var(--text-primary);
+      }
+
+      .results-meta {
+        font-size: 0.95rem;
+        color: var(--text-secondary);
+        font-weight: 500;
+      }
+
+      .results-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      @media (min-width: 640px) {
+        .results-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .results-grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 18px;
+        }
+      }
+
+      .stat-card {
+        border-radius: 22px;
+        padding: 24px 22px;
+        color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+        box-shadow: 0 10px 24px -10px rgba(20, 17, 36, 0.25);
+      }
+
+      .stat-card-wide {
+        grid-column: 1 / -1;
+        padding: 28px 24px;
+      }
+
+      @media (min-width: 1024px) {
+        .stat-card-wide {
+          padding: 32px 30px;
+        }
+      }
+
+      .stat-label {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .stat-value {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 4.5vw, 2.75rem);
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+
+      .stat-sub {
+        font-size: 0.92rem;
+        color: rgba(255, 255, 255, 0.88);
+        font-weight: 500;
+      }
+
+      .age-ymd-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 6px;
+      }
+
+      .age-ymd-unit {
+        background: rgba(255, 255, 255, 0.16);
+        border-radius: 16px;
+        padding: 14px 10px;
+        text-align: center;
+      }
+
+      .age-ymd-num {
+        display: block;
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 6vw, 3.25rem);
+        font-weight: 800;
+        line-height: 1.05;
+      }
+
+      .age-ymd-word {
+        display: block;
+        font-size: clamp(0.88rem, 2vw, 1.05rem);
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.92);
+        margin-top: 4px;
+      }
+
+      /* Card Color Themes (WCAG AA+ white text contrast) */
+      .card-hero-age {
+        background: linear-gradient(135deg, #5b21b6 0%, #9333ea 52%, #ea580c 100%);
+      }
+
+      .card-days {
+        background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
+      }
+
+      .card-hours {
+        background: linear-gradient(135deg, #c2410c 0%, #ea580c 100%);
+      }
+
+      .card-minutes {
+        background: linear-gradient(135deg, #3730a3 0%, #4f46e5 100%);
+      }
+
+      .card-months {
+        background: linear-gradient(135deg, #9d174d 0%, #db2777 100%);
+      }
+
+      .card-weekday {
+        background: linear-gradient(135deg, #6b21a8 0%, #9333ea 100%);
+      }
+
+      .card-leap {
+        background: linear-gradient(135deg, #7c2d12 0%, #c2410c 55%, #7e22ce 100%);
+      }
+
+      /* Next Birthday Countdown Card */
+      .countdown-card {
+        grid-column: 1 / -1;
+        background: var(--bg-subtle);
+        border: 1px solid rgba(109, 40, 217, 0.14);
+        border-radius: 22px;
+        padding: 24px 20px;
+        color: var(--text-primary);
+      }
+
+      @media (min-width: 640px) {
+        .countdown-card {
+          padding: 28px;
+        }
+      }
+
+      .countdown-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 16px;
+        margin-bottom: 16px;
+      }
+
+      .countdown-heading {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: var(--text-primary);
+      }
+
+      .countdown-date-text {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--purple-deep);
+      }
+
+      .countdown-boxes {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      @media (min-width: 560px) {
+        .countdown-boxes {
+          grid-template-columns: repeat(4, 1fr);
+          gap: 14px;
+        }
+      }
+
+      .cd-box {
+        background: #ffffff;
+        border: 1px solid var(--border-hairline);
+        border-radius: 16px;
+        padding: 16px 12px;
+        text-align: center;
+        box-shadow: 0 4px 12px -4px rgba(91, 33, 182, 0.08);
+      }
+
+      .cd-num {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: clamp(1.85rem, 4.5vw, 2.5rem);
+        font-weight: 700;
+        line-height: 1.1;
+        background: var(--gradient-cta);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .cd-unit {
+        display: block;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        margin-top: 4px;
+      }
+
+      .birthday-today-banner {
+        margin-bottom: 14px;
+        padding: 12px 16px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #6d28d9 0%, #f97316 100%);
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 1rem;
+        display: none;
+      }
+
+      .birthday-today-banner.visible {
+        display: block;
+      }
+
+      /* Share Row */
+      .share-bar {
+        margin-top: 22px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border-hairline);
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      @media (min-width: 640px) {
+        .share-bar {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+
+      .share-btn {
+        min-height: 54px;
+        padding: 14px 26px;
+        border-radius: var(--radius-btn);
+        border: none;
+        background: var(--gradient-whatsapp);
+        color: #ffffff;
+        font-family: var(--font-display);
+        font-size: 1.08rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        box-shadow: 0 10px 22px -8px rgba(21, 128, 61, 0.45);
+        transition: transform 150ms var(--ease-out), filter 150ms var(--ease-out);
+      }
+
+      .share-btn:hover {
+        filter: brightness(1.06);
+        transform: translateY(-1px);
+      }
+
+      .share-btn:active {
+        transform: scale(0.985);
+      }
+
+      .share-feedback {
+        display: none;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #166534;
+      }
+
+      .share-feedback.visible {
+        display: flex;
+      }
+
+      .wa-direct-link {
+        color: #15803d;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        font-weight: 700;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      /* Section Spacing & Typography */
+      .page-section {
+        padding: 48px 0;
+      }
+
+      @media (min-width: 768px) {
+        .page-section {
+          padding: 64px 0;
+        }
+      }
+
+      .section-head {
+        margin-bottom: 24px;
+        max-width: 680px;
+      }
+
+      .section-title {
+        font-size: clamp(1.65rem, 3.8vw, 2.35rem);
+        font-weight: 800;
+        color: var(--text-primary);
+        text-wrap: balance;
+        margin-bottom: 10px;
+      }
+
+      .section-desc {
+        font-size: 1.05rem;
+        color: var(--text-secondary);
+      }
+
+      /* Tool 2: Birthday Countdown Section */
+      .custom-countdown-result {
+        margin-top: 24px;
+        display: none;
+      }
+
+      .custom-countdown-result.visible {
+        display: block;
+      }
+
+      .custom-cd-banner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 16px;
+        margin-bottom: 14px;
+      }
+
+      .custom-cd-target {
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--purple-deep);
+      }
+
+      .custom-cd-note {
+        font-size: 0.95rem;
+        color: var(--text-secondary);
+        font-weight: 500;
+      }
+
+      /* Section 3: More Free Tools Coming Soon */
+      .tools-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      @media (min-width: 640px) {
+        .tools-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .tools-grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 20px;
+        }
+      }
+
+      .tool-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: 22px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        text-align: left;
+        cursor: pointer;
+        width: 100%;
+        box-shadow: 0 6px 20px -10px rgba(20, 17, 36, 0.08);
+        transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+      }
+
+      .tool-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(124, 58, 237, 0.3);
+        box-shadow: 0 14px 28px -12px rgba(91, 33, 182, 0.16);
+      }
+
+      .tool-icon-wrap {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background: var(--bg-subtle);
+        color: var(--purple-deep);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .tool-card:nth-child(even) .tool-icon-wrap {
+        background: #fff4ed;
+        color: var(--orange-main);
+      }
+
+      .tool-title {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .tool-desc {
+        font-size: 0.96rem;
+        color: var(--text-secondary);
+        line-height: 1.55;
+      }
+
+      .tool-status {
+        margin-top: auto;
+        padding-top: 4px;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--purple-deep);
+      }
+
+      .tool-card:nth-child(even) .tool-status {
+        color: var(--orange-main);
+      }
+
+      /* Footer */
+      .site-footer {
+        background: #ffffff;
+        border-top: 1px solid var(--border-hairline);
+        padding: 36px 0;
+        margin-top: 24px;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        text-align: center;
+      }
+
+      @media (min-width: 768px) {
+        .footer-inner {
+          flex-direction: row;
+          text-align: left;
+        }
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 8px 24px;
+      }
+
+      .footer-link-btn {
+        background: transparent;
+        border: none;
+        padding: 10px 6px;
+        min-height: 44px;
+        font-size: 0.96rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        cursor: pointer;
+        transition: color 150ms var(--ease-out);
+      }
+
+      .footer-link-btn:hover {
+        color: var(--purple-deep);
+      }
+
+      .footer-copy {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      /* Modal Dialog */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: rgba(20, 17, 36, 0.55);
+        backdrop-filter: blur(4px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+
+      .modal-panel {
+        width: 100%;
+        max-width: 500px;
+        background: #ffffff;
+        border-radius: 24px;
+        padding: 28px 24px;
+        box-shadow: 0 24px 48px -12px rgba(20, 17, 36, 0.3);
+        position: relative;
+      }
+
+      .modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .modal-title {
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: var(--text-primary);
+      }
+
+      .modal-close {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        border: 1px solid var(--border-hairline);
+        background: var(--bg-canvas);
+        color: var(--text-primary);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .modal-body {
+        font-size: 1rem;
+        color: var(--text-secondary);
+        line-height: 1.65;
+      }
+
+      .modal-body p + p {
+        margin-top: 12px;
+      }
+
+      .modal-action-btn {
+        margin-top: 20px;
+        width: 100%;
+        min-height: 48px;
+        border-radius: 14px;
+        border: none;
+        background: var(--gradient-cta);
+        color: #ffffff;
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#home" class="brand-link" aria-label="AgeWise Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15.5 14"></polyline>
+            </svg>
+          </span>
+          <span>AgeWise</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary Navigation">
+          <a href="#home" class="nav-link">Home</a>
+          <a href="#age-calculator" class="nav-link">Age Calculator</a>
+          <a href="#birthday-countdown" class="nav-link">Birthday Countdown</a>
+          <a href="#tools" class="nav-link">Tools</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#age-calculator" class="header-cta">Calculate Now</a>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobile-menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+            aria-label="Open navigation menu"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+        <nav class="mobile-nav-list" aria-label="Mobile Navigation">
+          <a href="#home" class="mobile-nav-link">Home</a>
+          <a href="#age-calculator" class="mobile-nav-link">Age Calculator</a>
+          <a href="#birthday-countdown" class="mobile-nav-link">Birthday Countdown</a>
+          <a href="#tools" class="mobile-nav-link">Tools</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" class="hero-section">
+        <div class="container hero-content">
+          <p class="hero-kicker">AgeWise · Free Age Calculator</p>
+          <h1 class="hero-title">How Old Are You, Down to the Exact Second?</h1>
+          <p class="hero-subtitle">
+            Pick your date of birth to uncover your exact age in years, months, days, hours, and minutes, see the weekday you were born, and track your live birthday countdown.
+          </p>
+        </div>
+      </section>
+
+      <section id="age-calculator" class="calculator-shell" aria-labelledby="age-calc-heading">
+        <div class="container">
+          <div class="surface-card">
+            <h2 id="age-calc-heading" class="section-title" style="margin-bottom: 18px;">
+              Age Calculator
+            </h2>
+
+            <form id="age-form" novalidate>
+              <div class="calc-form-grid">
+                <div class="field-group">
+                  <label for="dob-input" class="field-label">Your Date of Birth</label>
+                  <input
+                    type="date"
+                    id="dob-input"
+                    class="date-input"
+                    required
+                    aria-describedby="dob-error"
+                  />
+                </div>
+
+                <button type="submit" class="btn-primary-big" id="calculate-age-btn">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                  <span>Calculate My Age</span>
+                </button>
+              </div>
+            </form>
+
+            <div class="quick-picks">
+              <span>Quick test dates:</span>
+              <button type="button" class="quick-pick-btn" data-dob="2000-01-01">Jan 1, 2000</button>
+              <button type="button" class="quick-pick-btn" data-dob="1995-07-18">Jul 18, 1995</button>
+              <button type="button" class="quick-pick-btn" data-dob="2004-02-29">Feb 29, 2004</button>
+            </div>
+
+            <div id="dob-error" class="inline-error" role="alert">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <span id="dob-error-text">Please select a valid date of birth that is not in the future.</span>
+            </div>
+
+            <div id="age-results" class="results-wrapper" aria-live="polite">
+              <div class="results-header-row">
+                <h3 class="results-title">Your Age Breakdown</h3>
+                <p id="results-born-summary" class="results-meta"></p>
+              </div>
+
+              <div class="results-grid">
+                <div class="stat-card stat-card-wide card-hero-age">
+                  <span class="stat-label">Exact Age</span>
+                  <div class="age-ymd-row">
+                    <div class="age-ymd-unit">
+                      <span id="res-years" class="age-ymd-num tabular-nums">0</span>
+                      <span id="res-years-label" class="age-ymd-word">Years</span>
+                    </div>
+                    <div class="age-ymd-unit">
+                      <span id="res-months" class="age-ymd-num tabular-nums">0</span>
+                      <span id="res-months-label" class="age-ymd-word">Months</span>
+                    </div>
+                    <div class="age-ymd-unit">
+                      <span id="res-days" class="age-ymd-num tabular-nums">0</span>
+                      <span id="res-days-label" class="age-ymd-word">Days</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stat-card card-days">
+                  <span class="stat-label">Total Days Lived</span>
+                  <span id="res-total-days" class="stat-value tabular-nums">0</span>
+                  <span class="stat-sub">Full sunrises experienced</span>
+                </div>
+
+                <div class="stat-card card-hours">
+                  <span class="stat-label">Total Hours Lived</span>
+                  <span id="res-total-hours" class="stat-value tabular-nums">0</span>
+                  <span class="stat-sub">Updating in real time</span>
+                </div>
+
+                <div class="stat-card card-minutes">
+                  <span class="stat-label">Total Minutes Lived</span>
+                  <span id="res-total-minutes" class="stat-value tabular-nums">0</span>
+                  <span class="stat-sub">Every minute counted</span>
+                </div>
+
+                <div class="stat-card card-months">
+                  <span class="stat-label">Total Months Lived</span>
+                  <span id="res-total-months" class="stat-value tabular-nums">0</span>
+                  <span id="res-total-months-sub" class="stat-sub">Completed calendar months</span>
+                </div>
+
+                <div class="stat-card card-weekday">
+                  <span class="stat-label">Day You Were Born</span>
+                  <span id="res-weekday" class="stat-value">—</span>
+                  <span id="res-weekday-sub" class="stat-sub">Day of the week</span>
+                </div>
+
+                <div class="stat-card stat-card-wide card-leap">
+                  <span class="stat-label">Leap Year Fun Fact</span>
+                  <span id="res-leap-fact" class="stat-value" style="font-size: clamp(1.35rem, 3.2vw, 1.95rem);">
+                    You have lived through 0 leap years
+                  </span>
+                  <span id="res-leap-sub" class="stat-sub">Counting every February 29 since your birth</span>
+                </div>
+
+                <div class="countdown-card">
+                  <div id="res-bday-today" class="birthday-today-banner">
+                    Happy Birthday! Wishing you an amazing year ahead.
+                  </div>
+                  <div class="countdown-top">
+                    <h4 class="countdown-heading">Next Birthday Countdown</h4>
+                    <span id="res-next-bday-date" class="countdown-date-text"></span>
+                  </div>
+                  <div class="countdown-boxes">
+                    <div class="cd-box">
+                      <span id="cd-days" class="cd-num tabular-nums">00</span>
+                      <span class="cd-unit">Days</span>
+                    </div>
+                    <div class="cd-box">
+                      <span id="cd-hours" class="cd-num tabular-nums">00</span>
+                      <span class="cd-unit">Hours</span>
+                    </div>
+                    <div class="cd-box">
+                      <span id="cd-minutes" class="cd-num tabular-nums">00</span>
+                      <span class="cd-unit">Minutes</span>
+                    </div>
+                    <div class="cd-box">
+                      <span id="cd-seconds" class="cd-num tabular-nums">00</span>
+                      <span class="cd-unit">Seconds</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="share-bar">
+                <button type="button" id="share-result-btn" class="share-btn">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="18" cy="5" r="3"></circle>
+                    <circle cx="6" cy="12" r="3"></circle>
+                    <circle cx="18" cy="19" r="3"></circle>
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                  </svg>
+                  <span>Share My Result</span>
+                </button>
+
+                <div id="share-feedback" class="share-feedback" role="status">
+                  <span id="share-feedback-text">Result copied! Ready to paste on WhatsApp.</span>
+                  <a id="wa-direct-link" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="wa-direct-link">
+                    Open WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="birthday-countdown" class="page-section" aria-labelledby="bday-cd-heading">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="bday-cd-heading" class="section-title">Birthday Countdown</h2>
+            <p class="section-desc">
+              Planning a celebration for yourself or someone special? Pick any upcoming birthday date below for a live countdown.
+            </p>
+          </div>
+
+          <div class="surface-card">
+            <form id="custom-cd-form" novalidate>
+              <div class="calc-form-grid">
+                <div class="field-group">
+                  <label for="future-bday-input" class="field-label">Pick a Future Birthday Date</label>
+                  <input
+                    type="date"
+                    id="future-bday-input"
+                    class="date-input"
+                    required
+                    aria-describedby="future-bday-error"
+                  />
+                </div>
+
+                <button type="submit" class="btn-primary-big">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                  <span>Start Live Countdown</span>
+                </button>
+              </div>
+            </form>
+
+            <div id="future-bday-error" class="inline-error" role="alert">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <span id="future-bday-error-text">Please pick a date in the future to start the countdown.</span>
+            </div>
+
+            <div id="custom-cd-result" class="custom-countdown-result" aria-live="polite">
+              <div class="custom-cd-banner">
+                <span id="custom-cd-target" class="custom-cd-target"></span>
+                <span id="custom-cd-weekday" class="custom-cd-note"></span>
+              </div>
+
+              <div class="countdown-boxes">
+                <div class="cd-box">
+                  <span id="custom-cd-days" class="cd-num tabular-nums">00</span>
+                  <span class="cd-unit">Days</span>
+                </div>
+                <div class="cd-box">
+                  <span id="custom-cd-hours" class="cd-num tabular-nums">00</span>
+                  <span class="cd-unit">Hours</span>
+                </div>
+                <div class="cd-box">
+                  <span id="custom-cd-minutes" class="cd-num tabular-nums">00</span>
+                  <span class="cd-unit">Minutes</span>
+                </div>
+                <div class="cd-box">
+                  <span id="custom-cd-seconds" class="cd-num tabular-nums">00</span>
+                  <span class="cd-unit">Seconds</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tools" class="page-section" style="padding-top: 8px;" aria-labelledby="more-tools-heading">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="more-tools-heading" class="section-title">More Free Tools Coming Soon</h2>
+            <p class="section-desc">
+              Simple, fast utilities built for everyday use on your phone and desktop — no sign-up required.
+            </p>
+          </div>
+
+          <div class="tools-grid">
+            <button type="button" class="tool-card" data-tool-name="Love Calculator" data-tool-desc="Enter two names to calculate a lighthearted compatibility score and fun relationship spark summary you can share with friends.">
+              <span class="tool-icon-wrap" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </span>
+              <h3 class="tool-title">Love Calculator</h3>
+              <p class="tool-desc">Test compatibility sparks between two names with a fun, shareable match score.</p>
+              <span class="tool-status">Coming soon</span>
+            </button>
+
+            <button type="button" class="tool-card" data-tool-name="Word Counter" data-tool-desc="Count words, characters, sentences, paragraphs, and estimated reading time in real time as you type or paste text.">
+              <span class="tool-icon-wrap" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+              </span>
+              <h3 class="tool-title">Word Counter</h3>
+              <p class="tool-desc">Instant word, character, sentence, and reading-time counter for essays and posts.</p>
+              <span class="tool-status">Coming soon</span>
+            </button>
+
+            <button type="button" class="tool-card" data-tool-name="Random Name Generator" data-tool-desc="Generate unique, memorable names for babies, stories, gaming handles, or brand projects in one tap.">
+              <span class="tool-icon-wrap" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 3 21 3 21 8"></polyline>
+                  <line x1="4" y1="20" x2="21" y2="3"></line>
+                  <polyline points="21 16 21 21 16 21"></polyline>
+                  <line x1="15" y1="15" x2="21" y2="21"></line>
+                  <line x1="4" y1="4" x2="9" y2="9"></line>
+                </svg>
+              </span>
+              <h3 class="tool-title">Random Name Generator</h3>
+              <p class="tool-desc">Create fresh, inspiring names for babies, characters, teams, or new projects.</p>
+              <span class="tool-status">Coming soon</span>
+            </button>
+
+            <button type="button" class="tool-card" data-tool-name="Password Generator" data-tool-desc="Generate strong, high-entropy passwords locally in your browser with customizable length and symbol options.">
+              <span class="tool-icon-wrap" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </span>
+              <h3 class="tool-title">Password Generator</h3>
+              <p class="tool-desc">Create secure, random passwords on your device with one-tap copy protection.</p>
+              <span class="tool-status">Coming soon</span>
+            </button>
+
+            <button type="button" class="tool-card" data-tool-name="BMI Calculator" data-tool-desc="Check your Body Mass Index using metric or imperial units with clear category ranges and healthy weight guidance.">
+              <span class="tool-icon-wrap" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                </svg>
+              </span>
+              <h3 class="tool-title">BMI Calculator</h3>
+              <p class="tool-desc">Calculate Body Mass Index in kilograms or pounds with instant healthy range feedback.</p>
+              <span class="tool-status">Coming soon</span>
+            </button>
+
+            <button type="button" class="tool-card" data-tool-name="Days Between Dates" data-tool-desc="Find the exact number of days, weeks, working days, and months separating any two calendar dates.">
+              <span class="tool-icon-wrap" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                  <path d="M8 14h.01"></path>
+                  <path d="M12 14h.01"></path>
+                  <path d="M16 14h.01"></path>
+                  <path d="M8 18h.01"></path>
+                  <path d="M12 18h.01"></path>
+                </svg>
+              </span>
+              <h3 class="tool-title">Days Between Dates</h3>
+              <p class="tool-desc">Count the exact days, weeks, and months between any two past or future dates.</p>
+              <span class="tool-status">Coming soon</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-links">
+          <button type="button" class="footer-link-btn" data-info-modal="about">About</button>
+          <button type="button" class="footer-link-btn" data-info-modal="privacy">Privacy Policy</button>
+          <button type="button" class="footer-link-btn" data-info-modal="contact">Contact</button>
+        </div>
+        <p class="footer-copy">© 2026 AgeWise</p>
+      </div>
+    </footer>
+
+    <div id="info-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-panel">
+        <div class="modal-header">
+          <h3 id="modal-title" class="modal-title">Information</h3>
+          <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close dialog">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+        <button type="button" class="modal-action-btn" id="modal-ok-btn">Got It</button>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var WEEKDAYS = [
+          'Sunday',
+          'Monday',
+          'Tuesday',
+          'Wednesday',
+          'Thursday',
+          'Friday',
+          'Saturday'
+        ];
+
+        var MONTHS = [
+          'January',
+          'February',
+          'March',
+          'April',
+          'May',
+          'June',
+          'July',
+          'August',
+          'September',
+          'October',
+          'November',
+          'December'
+        ];
+
+        // DOM references
+        var mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+        var mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+        var mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        var ageForm = document.getElementById('age-form');
+        var dobInput = document.getElementById('dob-input');
+        var dobError = document.getElementById('dob-error');
+        var dobErrorText = document.getElementById('dob-error-text');
+        var ageResults = document.getElementById('age-results');
+        var quickPickBtns = document.querySelectorAll('.quick-pick-btn');
+
+        var resYears = document.getElementById('res-years');
+        var resMonths = document.getElementById('res-months');
+        var resDays = document.getElementById('res-days');
+        var resYearsLabel = document.getElementById('res-years-label');
+        var resMonthsLabel = document.getElementById('res-months-label');
+        var resDaysLabel = document.getElementById('res-days-label');
+        var resTotalDays = document.getElementById('res-total-days');
+        var resTotalHours = document.getElementById('res-total-hours');
+        var resTotalMinutes = document.getElementById('res-total-minutes');
+        var resTotalMonths = document.getElementById('res-total-months');
+        var resTotalMonthsSub = document.getElementById('res-total-months-sub');
+        var resWeekday = document.getElementById('res-weekday');
+        var resWeekdaySub = document.getElementById('res-weekday-sub');
+        var resLeapFact = document.getElementById('res-leap-fact');
+        var resLeapSub = document.getElementById('res-leap-sub');
+        var resBornSummary = document.getElementById('results-born-summary');
+        var resBdayToday = document.getElementById('res-bday-today');
+        var resNextBdayDate = document.getElementById('res-next-bday-date');
+        var cdDays = document.getElementById('cd-days');
+        var cdHours = document.getElementById('cd-hours');
+        var cdMinutes = document.getElementById('cd-minutes');
+        var cdSeconds = document.getElementById('cd-seconds');
+
+        var shareResultBtn = document.getElementById('share-result-btn');
+        var shareFeedback = document.getElementById('share-feedback');
+        var shareFeedbackText = document.getElementById('share-feedback-text');
+        var waDirectLink = document.getElementById('wa-direct-link');
+
+        var customCdForm = document.getElementById('custom-cd-form');
+        var futureBdayInput = document.getElementById('future-bday-input');
+        var futureBdayError = document.getElementById('future-bday-error');
+        var futureBdayErrorText = document.getElementById('future-bday-error-text');
+        var customCdResult = document.getElementById('custom-cd-result');
+        var customCdTarget = document.getElementById('custom-cd-target');
+        var customCdWeekday = document.getElementById('custom-cd-weekday');
+        var customCdDays = document.getElementById('custom-cd-days');
+        var customCdHours = document.getElementById('custom-cd-hours');
+        var customCdMinutes = document.getElementById('custom-cd-minutes');
+        var customCdSeconds = document.getElementById('custom-cd-seconds');
+
+        var infoModal = document.getElementById('info-modal');
+        var modalTitle = document.getElementById('modal-title');
+        var modalBody = document.getElementById('modal-body');
+        var modalCloseBtn = document.getElementById('modal-close-btn');
+        var modalOkBtn = document.getElementById('modal-ok-btn');
+
+        var activeDobParts = null;
+        var activeCustomTarget = null;
+        var liveTimerId = null;
+        var latestShareText = '';
+
+        // Format local YYYY-MM-DD for date input constraints
+        function toDateInputValue(dateObj) {
+          var y = dateObj.getFullYear();
+          var m = String(dateObj.getMonth() + 1).padStart(2, '0');
+          var d = String(dateObj.getDate()).padStart(2, '0');
+          return y + '-' + m + '-' + d;
+        }
+
+        function parseLocalDate(dateStr) {
+          if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+            return null;
+          }
+          var parts = dateStr.split('-');
+          var year = parseInt(parts[0], 10);
+          var month = parseInt(parts[1], 10) - 1;
+          var day = parseInt(parts[2], 10);
+          var candidate = new Date(year, month, day, 0, 0, 0, 0);
+          if (
+            candidate.getFullYear() !== year ||
+            candidate.getMonth() !== month ||
+            candidate.getDate() !== day
+          ) {
+            return null;
+          }
+          return { year: year, month: month, day: day, date: candidate };
+        }
+
+        function formatHumanDate(year, month, day) {
+          return MONTHS[month] + ' ' + day + ', ' + year;
+        }
+
+        function isLeapYear(year) {
+          return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+        }
+
+        function countLeapYearsLived(dobParts, now) {
+          var startYear = dobParts.year;
+          var endYear = now.getFullYear();
+          var leapYears = [];
+          var dobTime = dobParts.date.getTime();
+          var nowTime = now.getTime();
+
+          for (var y = startYear; y <= endYear; y++) {
+            if (isLeapYear(y)) {
+              var feb29Time = new Date(y, 1, 29, 0, 0, 0, 0).getTime();
+              if (feb29Time >= dobTime && feb29Time <= nowTime) {
+                leapYears.push(y);
+              }
+            }
+          }
+          return leapYears;
+        }
+
+        function computeExactAge(dobParts, now) {
+          var ny = now.getFullYear();
+          var nm = now.getMonth();
+          var nd = now.getDate();
+
+          var years = ny - dobParts.year;
+          var months = nm - dobParts.month;
+          var days = nd - dobParts.day;
+
+          if (days < 0) {
+            months -= 1;
+            var prevMonthDays = new Date(ny, nm, 0).getDate();
+            days += prevMonthDays;
+          }
+
+          if (months < 0) {
+            years -= 1;
+            months += 12;
+          }
+
+          var diffMs = Math.max(0, now.getTime() - dobParts.date.getTime());
+          var totalDays = Math.floor(diffMs / 86400000);
+          var totalHours = Math.floor(diffMs / 3600000);
+          var totalMinutes = Math.floor(diffMs / 60000);
+          var totalMonths = years * 12 + months;
+
+          return {
+            years: years,
+            months: months,
+            days: days,
+            totalDays: totalDays,
+            totalHours: totalHours,
+            totalMinutes: totalMinutes,
+            totalMonths: totalMonths
+          };
+        }
+
+        function getNextBirthday(dobParts, now) {
+          var ny = now.getFullYear();
+          var nm = now.getMonth();
+          var nd = now.getDate();
+          var isBirthdayToday = nm === dobParts.month && nd === dobParts.day;
+
+          var targetYear = ny;
+          var candidate = new Date(targetYear, dobParts.month, dobParts.day, 0, 0, 0, 0);
+          if (candidate.getTime() <= now.getTime()) {
+            targetYear = ny + 1;
+            candidate = new Date(targetYear, dobParts.month, dobParts.day, 0, 0, 0, 0);
+          }
+
+          return {
+            date: candidate,
+            isToday: isBirthdayToday
+          };
+        }
+
+        function getCountdownParts(targetDate, now) {
+          var diff = Math.max(0, targetDate.getTime() - now.getTime());
+          var days = Math.floor(diff / 86400000);
+          var hours = Math.floor((diff % 86400000) / 3600000);
+          var minutes = Math.floor((diff % 3600000) / 60000);
+          var seconds = Math.floor((diff % 60000) / 1000);
+
+          return {
+            days: days,
+            hours: hours,
+            minutes: minutes,
+            seconds: seconds,
+            done: diff <= 0
+          };
+        }
+
+        function pad2(num) {
+          return String(num).padStart(2, '0');
+        }
+
+        function updateAgeResultUI() {
+          if (!activeDobParts) return;
+
+          var now = new Date();
+          var age = computeExactAge(activeDobParts, now);
+          var leapYears = countLeapYearsLived(activeDobParts, now);
+          var nextBday = getNextBirthday(activeDobParts, now);
+          var bdayCountdown = getCountdownParts(nextBday.date, now);
+          var bornWeekday = WEEKDAYS[activeDobParts.date.getDay()];
+
+          resYears.textContent = age.years.toLocaleString();
+          resMonths.textContent = age.months.toLocaleString();
+          resDays.textContent = age.days.toLocaleString();
+          resYearsLabel.textContent = age.years === 1 ? 'Year' : 'Years';
+          resMonthsLabel.textContent = age.months === 1 ? 'Month' : 'Months';
+          resDaysLabel.textContent = age.days === 1 ? 'Day' : 'Days';
+
+          resTotalDays.textContent = age.totalDays.toLocaleString();
+          resTotalHours.textContent = age.totalHours.toLocaleString();
+          resTotalMinutes.textContent = age.totalMinutes.toLocaleString();
+          resTotalMonths.textContent = age.totalMonths.toLocaleString();
+          resTotalMonthsSub.textContent =
+            age.days > 0
+              ? 'Plus ' + age.days + (age.days === 1 ? ' day' : ' days')
+              : 'Exact full calendar months';
+
+          resWeekday.textContent = bornWeekday;
+          resWeekdaySub.textContent = formatHumanDate(
+            activeDobParts.year,
+            activeDobParts.month,
+            activeDobParts.day
+          );
+
+          var leapCount = leapYears.length;
+          resLeapFact.textContent =
+            'You have lived through ' +
+            leapCount +
+            (leapCount === 1 ? ' leap year' : ' leap years');
+          if (leapCount > 0) {
+            var previewYears =
+              leapYears.length > 5
+                ? leapYears.slice(0, 3).join(', ') + ' ... ' + leapYears.slice(-2).join(', ')
+                : leapYears.join(', ');
+            resLeapSub.textContent = 'February 29 dates experienced: ' + previewYears;
+          } else {
+            resLeapSub.textContent = 'Your first February 29 is still ahead';
+          }
+
+          resBornSummary.textContent =
+            'Born on ' +
+            bornWeekday +
+            ', ' +
+            formatHumanDate(activeDobParts.year, activeDobParts.month, activeDobParts.day);
+
+          if (nextBday.isToday) {
+            resBdayToday.classList.add('visible');
+          } else {
+            resBdayToday.classList.remove('visible');
+          }
+
+          resNextBdayDate.textContent =
+            WEEKDAYS[nextBday.date.getDay()] +
+            ', ' +
+            formatHumanDate(
+              nextBday.date.getFullYear(),
+              nextBday.date.getMonth(),
+              nextBday.date.getDate()
+            );
+
+          cdDays.textContent = String(bdayCountdown.days);
+          cdHours.textContent = pad2(bdayCountdown.hours);
+          cdMinutes.textContent = pad2(bdayCountdown.minutes);
+          cdSeconds.textContent = pad2(bdayCountdown.seconds);
+
+          latestShareText =
+            'My AgeWise Breakdown:\n' +
+            'Exact Age: ' +
+            age.years +
+            ' years, ' +
+            age.months +
+            ' months, ' +
+            age.days +
+            ' days\n' +
+            'Total Days Lived: ' +
+            age.totalDays.toLocaleString() +
+            '\n' +
+            'Total Hours Lived: ' +
+            age.totalHours.toLocaleString() +
+            '\n' +
+            'Born on a ' +
+            bornWeekday +
+            '\n' +
+            'Leap Years Lived: ' +
+            leapCount +
+            '\n' +
+            'Next Birthday In: ' +
+            bdayCountdown.days +
+            'd ' +
+            pad2(bdayCountdown.hours) +
+            'h ' +
+            pad2(bdayCountdown.minutes) +
+            'm ' +
+            pad2(bdayCountdown.seconds) +
+            's';
+
+          waDirectLink.href = 'https://wa.me/?text=' + encodeURIComponent(latestShareText);
+        }
+
+        function updateCustomCountdownUI() {
+          if (!activeCustomTarget) return;
+
+          var now = new Date();
+          var cd = getCountdownParts(activeCustomTarget.date, now);
+          customCdDays.textContent = String(cd.days);
+          customCdHours.textContent = pad2(cd.hours);
+          customCdMinutes.textContent = pad2(cd.minutes);
+          customCdSeconds.textContent = pad2(cd.seconds);
+
+          if (cd.done) {
+            customCdWeekday.textContent = 'The selected birthday has arrived!';
+          } else {
+            customCdWeekday.textContent =
+              'Falls on a ' + WEEKDAYS[activeCustomTarget.date.getDay()];
+          }
+        }
+
+        function ensureLiveTicker() {
+          if (liveTimerId !== null) return;
+          liveTimerId = window.setInterval(function () {
+            if (activeDobParts) {
+              updateAgeResultUI();
+            }
+            if (activeCustomTarget) {
+              updateCustomCountdownUI();
+            }
+          }, 1000);
+        }
+
+        function calculateAgeFromInput(shouldScroll) {
+          var parsed = parseLocalDate(dobInput.value);
+          var now = new Date();
+
+          if (!parsed) {
+            dobErrorText.textContent = 'Please select your date of birth from the calendar.';
+            dobError.classList.add('visible');
+            dobInput.focus();
+            return;
+          }
+
+          if (parsed.date.getTime() > now.getTime()) {
+            dobErrorText.textContent = 'Date of birth cannot be in the future. Please choose an earlier date.';
+            dobError.classList.add('visible');
+            dobInput.focus();
+            return;
+          }
+
+          dobError.classList.remove('visible');
+          shareFeedback.classList.remove('visible');
+          activeDobParts = parsed;
+
+          updateAgeResultUI();
+          ageResults.classList.add('visible');
+          ensureLiveTicker();
+
+          if (shouldScroll) {
+            ageResults.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }
+
+        function startCustomCountdown() {
+          var parsed = parseLocalDate(futureBdayInput.value);
+          var now = new Date();
+
+          if (!parsed) {
+            futureBdayErrorText.textContent = 'Please select a future birthday date.';
+            futureBdayError.classList.add('visible');
+            futureBdayInput.focus();
+            return;
+          }
+
+          if (parsed.date.getTime() <= now.getTime()) {
+            futureBdayErrorText.textContent = 'Please choose a future date after today for the countdown.';
+            futureBdayError.classList.add('visible');
+            futureBdayInput.focus();
+            return;
+          }
+
+          futureBdayError.classList.remove('visible');
+          activeCustomTarget = parsed;
+          customCdTarget.textContent =
+            'Counting down to ' +
+            formatHumanDate(parsed.year, parsed.month, parsed.day);
+          updateCustomCountdownUI();
+          customCdResult.classList.add('visible');
+          ensureLiveTicker();
+        }
+
+        // Initialize date boundaries & sensible default for future birthday picker
+        var today = new Date();
+        dobInput.max = toDateInputValue(today);
+
+        var tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+        futureBdayInput.min = toDateInputValue(tomorrow);
+
+        var defaultFutureDate = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 45);
+        futureBdayInput.value = toDateInputValue(defaultFutureDate);
+        startCustomCountdown();
+
+        // Form events
+        ageForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          calculateAgeFromInput(true);
+        });
+
+        quickPickBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var preset = btn.getAttribute('data-dob');
+            if (preset) {
+              dobInput.value = preset;
+              calculateAgeFromInput(true);
+            }
+          });
+        });
+
+        customCdForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          startCustomCountdown();
+        });
+
+        futureBdayInput.addEventListener('change', function () {
+          if (futureBdayInput.value) {
+            startCustomCountdown();
+          }
+        });
+
+        // Share button (copy to clipboard for WhatsApp)
+        shareResultBtn.addEventListener('click', function () {
+          if (!latestShareText) return;
+
+          function showCopySuccess() {
+            shareFeedbackText.textContent = 'Copied! Ready to paste on WhatsApp.';
+            shareFeedback.classList.add('visible');
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard
+              .writeText(latestShareText)
+              .then(showCopySuccess)
+              .catch(function () {
+                fallbackCopy(latestShareText, showCopySuccess);
+              });
+          } else {
+            fallbackCopy(latestShareText, showCopySuccess);
+          }
+        });
+
+        function fallbackCopy(text, onSuccess) {
+          var tempArea = document.createElement('textarea');
+          tempArea.value = text;
+          tempArea.setAttribute('readonly', '');
+          tempArea.style.position = 'fixed';
+          tempArea.style.opacity = '0';
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          try {
+            document.execCommand('copy');
+            onSuccess();
+          } catch (err) {
+            shareFeedbackText.textContent = 'Tap Open WhatsApp to share directly.';
+            shareFeedback.classList.add('visible');
+          }
+          document.body.removeChild(tempArea);
+        }
+
+        // Mobile navigation drawer
+        mobileMenuToggle.addEventListener('click', function () {
+          var isOpen = mobileNavDrawer.classList.toggle('open');
+          mobileMenuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+
+        mobileNavLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileNavDrawer.classList.remove('open');
+            mobileMenuToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        // Accessible modal for footer info & coming-soon tool cards
+        function openModal(title, paragraphs) {
+          modalTitle.textContent = title;
+          modalBody.textContent = '';
+          paragraphs.forEach(function (text) {
+            var p = document.createElement('p');
+            p.textContent = text;
+            modalBody.appendChild(p);
+          });
+          infoModal.classList.add('open');
+          modalCloseBtn.focus();
+        }
+
+        function closeModal() {
+          infoModal.classList.remove('open');
+        }
+
+        modalCloseBtn.addEventListener('click', closeModal);
+        modalOkBtn.addEventListener('click', closeModal);
+        infoModal.addEventListener('click', function (e) {
+          if (e.target === infoModal) {
+            closeModal();
+          }
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && infoModal.classList.contains('open')) {
+            closeModal();
+          }
+        });
+
+        // Coming soon tool card click handlers
+        var toolCards = document.querySelectorAll('.tool-card');
+        toolCards.forEach(function (card) {
+          card.addEventListener('click', function () {
+            var name = card.getAttribute('data-tool-name') || 'Free Tool';
+            var desc = card.getAttribute('data-tool-desc') || '';
+            openModal(name + ' — Coming Soon', [
+              desc,
+              'We are putting the finishing touches on this utility so it runs instantaneously on Android phones and desktops with zero sign-up.'
+            ]);
+          });
+        });
+
+        // Footer modal links
+        var footerData = {
+          about: {
+            title: 'About AgeWise',
+            paragraphs: [
+              'AgeWise is a free, fast, mobile-first collection of date and age tools designed to work smoothly on any Android phone, tablet, or desktop browser.',
+              'All calculations run directly in your browser for instant, accurate results down to the second.'
+            ]
+          },
+          privacy: {
+            title: 'Privacy Policy',
+            paragraphs: [
+              'Your privacy matters. AgeWise does not require an account, login, or personal profile.',
+              'Your date of birth and countdown dates stay entirely on your device inside your browser and are never uploaded, stored, or shared with third-party servers.'
+            ]
+          },
+          contact: {
+            title: 'Contact AgeWise',
+            paragraphs: [
+              'Have a suggestion for a new calculator or found something we can improve? We would love to hear from you.',
+              'Reach our team anytime at hello@agewise.app.'
+            ]
+          }
+        };
+
+        document.querySelectorAll('[data-info-modal]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var key = btn.getAttribute('data-info-modal');
+            if (key && footerData[key]) {
+              openModal(footerData[key].title, footerData[key].paragraphs);
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
